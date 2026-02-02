@@ -1,0 +1,13 @@
+# Render Blueprint: Krisp transcript webhook receiver
+# Deploy: push to GitHub, then connect repo at https://dashboard.render.com
+# Or: New → Web Service → connect repo, use these settings
+
+services:
+  - type: web
+    name: krisp-transcripts
+    runtime: node
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_VERSION
+        value: 20

@@ -1,0 +1,10 @@
+{
+  "name": "call-transcripts",
+  "version": "1.0.0",
+  "description": "Automatically save Krisp call transcripts via webhook",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "webhook": "node server.js"
+  }
+}

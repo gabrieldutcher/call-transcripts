@@ -1,0 +1,20 @@
+---
+description: Use Krisp MCP to fetch and save transcripts to transcripts/
+alwaysApply: false
+---
+
+# Krisp MCP – Save Transcripts Locally
+
+When the user asks to save, fetch, or pull Krisp transcripts (e.g. "save my Krisp transcripts", "pull transcripts from Krisp", "get Revenue Team transcript"):
+
+1. **Use the Krisp MCP** (if configured in Cursor: Server URL `https://mcp.krisp.ai/mcp`, Client ID `cursor`).
+   - List available tools/resources (e.g. list meetings, get transcript) and call the appropriate ones to retrieve transcript data.
+   - If the Krisp MCP is not available, tell the user to add it in Cursor Settings → MCP.
+
+2. **Save each transcript** into the project `transcripts/` folder:
+   - **JSON**: Save the full payload as `transcripts/<YYYY-MM-DD-HH-mm-ss>_<safe-meeting-title>.json`. Use the same `safeFilename` logic as in `server.js`: replace invalid chars with `-`, spaces with `_`, max 80 chars.
+   - **Markdown** (optional): If transcript text is present, also save `transcripts/<same-base>.md` with a short header (title, date) and the transcript body for readability.
+
+3. **Naming**: Prefer meeting title from the MCP response; fall back to "meeting". Avoid overwriting: if a file exists, append `_1`, `_2`, etc. to the base name.
+
+4. **Do not** start the webhook server or tunnel as part of this flow; the user is using MCP to pull transcripts on demand.

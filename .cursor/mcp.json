@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "krisp": {
+      "url": "https://mcp.krisp.ai/mcp",
+      "auth": {
+        "CLIENT_ID": "cursor"
+      }
+    }
+  }
+}
