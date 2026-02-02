@@ -5,6 +5,7 @@
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
-    "webhook": "node server.js"
+    "webhook": "node server.js",
+    "sync": "node sync-transcripts.js"
   }
 }

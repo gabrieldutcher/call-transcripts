@@ -84,13 +84,18 @@ const server = http.createServer((req, res) => {
     return send(200, { ok: true, message: 'Krisp webhook receiver is running' });
   }
 
-  // List saved transcripts (for cloud deployment: view/download)
-  if (req.method === 'GET' && req.url === '/transcripts') {
+  // List saved transcripts: JSON for sync script, HTML for browser
+  if (req.method === 'GET' && (req.url === '/transcripts' || req.url === '/transcripts/list')) {
     try {
       const files = fs.readdirSync(SAVES_DIR)
         .filter(f => f.endsWith('.json') || f.endsWith('.md'))
         .sort()
         .reverse();
+      if (req.url === '/transcripts/list' || (req.url === '/transcripts' && req.headers.accept && req.headers.accept.includes('application/json'))) {
+        res.writeHead(200, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ files }));
+        return;
+      }
       const html = [
         '<!DOCTYPE html><html><head><meta charset="utf-8"><title>Transcripts</title></head><body>',
         '<h1>Saved transcripts</h1><ul>',

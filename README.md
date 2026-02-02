@@ -49,12 +49,29 @@ If you haven’t already:
 
 From now on, every new transcript is sent to your Render app and saved there. You don’t need to keep any windows open on your computer.
 
-### 4. View and download transcripts
+### 4. Store transcripts locally (sync to your PC)
 
-- Open **https://YOUR-RENDER-URL.onrender.com/transcripts** in your browser.
-- You’ll see a list of saved transcripts; click a file to download it.
+Krisp sends transcripts to Render 24/7. To **save them into your local folder** (`C:\Users\GabrielWeeks\Desktop\Cursor Projects\Call Transcripts\transcripts\`), run the sync script from your project folder:
 
-**Note:** On Render’s free tier, the filesystem is ephemeral (transcripts can be lost on restart/redeploy). Visit `/transcripts` regularly to download copies you want to keep, or use the cloud URL so Krisp always has a place to send new transcripts and you grab them from the page when you need them.
+```bash
+npm run sync
+```
+
+This pulls any new transcripts from Render into your local `transcripts/` folder. Run it whenever you want local copies (e.g. after a meeting, or once a day).
+
+**Optional – run sync automatically:** You can run `npm run sync` on a schedule (e.g. Windows Task Scheduler every 30 minutes or at logon) so new transcripts appear locally without opening a browser or Render.
+
+**Custom Render URL:** If your app is at a different URL, set it before running sync:
+```bash
+set RENDER_URL=https://your-app.onrender.com
+npm run sync
+```
+(Or create a `.env` file with `RENDER_URL=https://call-transcripts.onrender.com`; the script uses that URL by default.)
+
+### 5. View transcripts in the browser (optional)
+
+- Open **https://YOUR-RENDER-URL.onrender.com/transcripts** to list and download transcripts from Render.  
+- Prefer local copies? Use **npm run sync** (above) so everything lives in your project’s `transcripts/` folder.
 
 ---
 
@@ -151,10 +168,11 @@ The AI will use the Krisp MCP to list/fetch transcript data and write each one i
 | File / folder           | Purpose |
 |-------------------------|--------|
 | `render.yaml`           | Optional Render deployment config |
+| `sync-transcripts.js`   | Pulls transcripts from Render into local `transcripts/` (run `npm run sync`) |
 | `start-automation.ps1`  | One-click: starts webhook server + tunnel (run this for auto-save on your PC) |
 | `server.js`             | Webhook HTTP server; receives POSTs and writes to `transcripts/` |
-| `transcripts/`          | Saved transcript JSON and Markdown (created on first webhook) |
-| `package.json`          | Scripts to run the server |
+| `transcripts/`          | Saved transcript JSON and Markdown (local copies after sync) |
+| `package.json`           | Scripts to run the server and sync |
 
 ---
 
